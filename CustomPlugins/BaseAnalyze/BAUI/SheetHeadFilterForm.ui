@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SheetHeadFilterForm</class>
+ <widget class="QWidget" name="SheetHeadFilterForm">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>784</width>
+    <height>469</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>表头筛选</string>
+  </property>
+  <widget class="QWidget" name="verticalLayoutWidget">
+   <property name="geometry">
+    <rect>
+     <x>5</x>
+     <y>5</y>
+     <width>776</width>
+     <height>461</height>
+    </rect>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QLabel" name="SheetHeadChoice_tipL">
+      <property name="text">
+       <string>选择要统计的表头</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="RefreshSheetHeadPB">
+      <property name="text">
+       <string>刷新表头列表</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="SheetHead_tipL2">
+      <property name="text">
+       <string>以下为选择的表头</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QListView" name="SheetHeadLV">
+      <property name="dragEnabled">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="SheetHead_tipL">
+      <property name="text">
+       <string>表头</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QComboBox" name="SheetHeadCB"/>
+    </item>
+    <item>
+     <widget class="QPushButton" name="AddSheetHeadPB">
+      <property name="text">
+       <string>添加所选表头</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="DeletCBHeadPB">
+      <property name="text">
+       <string>删除所选表头</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="DeleteLVSheetHeadPB">
+      <property name="text">
+       <string>删除列表中选择的表头</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="ClearSheetHeadPB">
+      <property name="text">
+       <string>清除所有选择的表头</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

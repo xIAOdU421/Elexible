@@ -1,0 +1,9 @@
+{
+  "name": "BaseAnalyze",
+  "version": "v2.0.0",
+  "author": "base",
+  "analyzer": "BaseAnalyze.AnalyzerMain.BaseAnalyzeUIController",
+  "widget": "BaseAnalyze.BAUI.BAMainUI.Ui_BaseAnalyzerWidget",
+  "enabled": true,
+  "dir": "./BaseAnalyze/"
+}

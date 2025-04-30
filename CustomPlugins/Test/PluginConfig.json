@@ -1,0 +1,9 @@
+{
+  "name": "Test",
+  "version": "v2.0.0",
+  "author": "base",
+  "analyzer": "Test.TestPluginMain.AnaTest",
+  "widget": "Test.testAnaUI.Ui_Form",
+  "enabled": false,
+  "dir": "./Test/"
+}
