@@ -13,9 +13,11 @@ class Ui_Form(object):
     def setupUi(self, Form):
         Form.setObjectName("Form")
         Form.resize(947, 498)
-        self.tableView = QtWidgets.QTableView(parent=Form)
-        self.tableView.setGeometry(QtCore.QRect(2, 2, 941, 491))
-        self.tableView.setObjectName("tableView")
+        self.tableWidget = QtWidgets.QTableWidget(parent=Form)
+        self.tableWidget.setGeometry(QtCore.QRect(2, 2, 941, 491))
+        self.tableWidget.setObjectName("tableWidget")
+        self.tableWidget.setColumnCount(0)
+        self.tableWidget.setRowCount(0)
 
         self.retranslateUi(Form)
         QtCore.QMetaObject.connectSlotsByName(Form)

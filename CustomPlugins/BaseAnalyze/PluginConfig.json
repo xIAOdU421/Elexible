@@ -1,5 +1,5 @@
 {
-  "name": "BaseAnalyze",
+  "name": "Base Summary",
   "version": "v2.0.0",
   "author": "base",
   "analyzer": "BaseAnalyze.AnalyzerMain.BaseAnalyzeUIController",

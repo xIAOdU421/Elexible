@@ -92,7 +92,7 @@
      </layout>
     </item>
     <item>
-     <widget class="QTableView" name="ResultTable"/>
+     <widget class="QTableWidget" name="ResultTable"/>
     </item>
     <item>
      <widget class="Line" name="line_2">

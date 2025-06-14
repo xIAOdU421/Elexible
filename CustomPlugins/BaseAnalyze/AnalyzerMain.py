@@ -6,7 +6,7 @@ from PyQt6.QtCore import QStringListModel
 from PyQt6.QtGui import QStandardItemModel
 from PyQt6.QtWidgets import QMainWindow, QAbstractItemView
 
-from CustomPlugins.BaseAnalyze.AnalyzeMethods_simple import Analyzer
+from CustomPlugins.BaseAnalyze.AnalyzeMethods import Analyzer
 from CustomPlugins.BaseAnalyze.BAUI.SheetHeadFilterForm import Ui_SheetHeadFilterForm
 
 if __name__ == "__main__":
@@ -66,13 +66,21 @@ class BaseAnalyzeUIController:
         self.UI.StartAnalyzePB.clicked.connect(self.StartAnalyze)
 
     def StartAnalyze(self):
-        final_model = QStandardItemModel()
 
         self.analyzer.sheet_heads = self.SHFForm.SheetHeadLV.model().stringList()
         self.analyzer.sheet = self.sheet
-        result = self.analyzer.BaseAnalyze_Simple()
-        self.analyzer.Dict2QModel(root=final_model.invisibleRootItem(),data_dict=result)
-        self.UI.ResultTrV.setModel(final_model)
+        result = self.analyzer.BaseAnalyze()
+
+        self.analyzer.SetTableCell(result)
+        self.table_size = self.analyzer.GetTableSize()
+        self.UI.ResultTable.setColumnCount(self.table_size[0]+1)
+        self.UI.ResultTable.setRowCount(self.table_size[1]+1)
+        self.analyzer.ShowTable(self.UI.ResultTable)
+
+        self.ShareData["TableSummarize"] = result
+        self.ShareData["Table"] = self.UI.ResultTable
+
+
 
 
 
