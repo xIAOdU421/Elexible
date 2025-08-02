@@ -4,11 +4,14 @@ from functools import partial
 
 from PyQt6 import *
 from PyQt6.QtWidgets import QMainWindow, QApplication, QMessageBox, QAbstractItemView
+from PyQt6.QtGui import QIcon
+
 
 from Excel import ExcelManager
-from File import browse_file_pushbutton
+from File import browseFilePushbutton
 from PluginManager import PluginManager
 from Settings.AboutThis import AboutThisWindow
+from Settings.ConfigSettings import ConfigDataSettings
 from Settings.LogWindow import LogWindow
 from TextContents import error_tip, DEBUG_WORKBOOK_PATH
 import UI.MainUI
@@ -25,18 +28,27 @@ class ElxMainApp(QMainWindow):
 
         self.MainUI = UI.MainUI.Ui_ElxMainWindow()
         self.MainUI.setupUi(self)
+
+        self.threads = []
+
+        self.configableDataSettingsManager = ConfigDataSettings(self.MainUI)
+
+        self.Logger = Logging.Logger(self,self.configableDataSettingsManager)
+        self.LogWindow = LogWindow(self.Logger)
+
         self.default_tabs = [
             "设置"
         ]
-        self.threads = []
-        self.Logger = Logging.Logger(self)
-        self.LogWindow = LogWindow(self.Logger)
-
         self.ExcelManager = ExcelManager(self)
+
+        self.DEBUG_INIT()
+
         self.PluginManager = PluginManager(self)
         self.PluginManager.LoadPlugins()
         self.MainUI.PluginTab.setCurrentIndex(0)
         self.MainUI.PluginManageLB.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+
+
 
         self.MainUI.AboutThisPB.clicked.connect(AboutThisWindow)
         self.MainUI.OpenLogPB.clicked.connect(self.LogWindow.showWindow)
@@ -51,7 +63,8 @@ class ElxMainApp(QMainWindow):
         )
         self.MainUI.WorkbookPathLE.textChanged.connect(self.ExcelManager.OnWKBPathUpdate)
 
-        self.DEBUG_INIT()
+
+
 
 
     def closeEvent(self, a0):
@@ -59,11 +72,12 @@ class ElxMainApp(QMainWindow):
             i.terminate()
 
     def WPPB_browse(self):
-        browse_file_pushbutton(lineedit=self.MainUI.WorkbookPathLE)
+        browseFilePushbutton(lineEdit=self.MainUI.WorkbookPathLE)
         self.ExcelManager.OnWKBPathUpdate()
 
     def DEBUG_INIT(self):
         self.MainUI.WorkbookPathLE.setText(DEBUG_WORKBOOK_PATH)
+        self.ExcelManager.OnWKBPathUpdate()
 
 
 def excepthook(exc_type, exc_value, exc_traceback):
@@ -88,6 +102,7 @@ sys.excepthook = excepthook
 
 
 ElxApp = QApplication(sys.argv)
+ElxApp.setWindowIcon(QIcon("./ico/icon.png"))
 MainElxAPPWindow = ElxMainApp()
 MainElxAPPWindow.setFixedSize(
     MainElxAPPWindow.width(),

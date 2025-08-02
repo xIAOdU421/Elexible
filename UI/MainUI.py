@@ -50,7 +50,7 @@ class Ui_ElxMainWindow(object):
         self.SettingsContents.setMinimumSize(QtCore.QSize(9999999, 9999999))
         self.SettingsContents.setObjectName("SettingsContents")
         self.verticalLayoutWidget_2 = QtWidgets.QWidget(parent=self.SettingsContents)
-        self.verticalLayoutWidget_2.setGeometry(QtCore.QRect(0, 5, 1026, 286))
+        self.verticalLayoutWidget_2.setGeometry(QtCore.QRect(0, 5, 1064, 391))
         self.verticalLayoutWidget_2.setObjectName("verticalLayoutWidget_2")
         self.SettingsContentLayout = QtWidgets.QVBoxLayout(self.verticalLayoutWidget_2)
         self.SettingsContentLayout.setContentsMargins(0, 0, 0, 0)

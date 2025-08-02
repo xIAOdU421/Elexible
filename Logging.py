@@ -1,8 +1,11 @@
+import time
+from functools import partial
+
 from PyQt6.QtCore import QThread
 import logging
 
 class Logger:
-    def __init__(self,app_self = None):
+    def __init__(self,app_self,settings):
         self.app_self = app_self
 
         self.log_content = []
@@ -10,10 +13,12 @@ class Logger:
 
         self.log = logging.getLogger()
 
-        if app_self != None:
-            self.state_update_thread = UIUpdateThread(self.app_self, self)
-            self.state_update_thread.start()
+        self.state_update_thread = UIUpdateThread(self.app_self, self)
+        self.state_update_thread.start()
 
+
+    def setUpdateInterval(self):
+        self.state_update_thread.updateInterval = self.app_self.MainUI.LogUpdateIntervalDSB.value()
 
     def loginfo(self,content):
         self.log_content.append(f"[INFO][{self.progress_bar}] {content}")
@@ -45,22 +50,23 @@ class Logger:
     def setProgress(self, val):
         self.progress_bar = val
 
-
-
 class UIUpdateThread(QThread):
-    def __init__(self,parent,logger):
+    def __init__(self,parent,logger,**kwargs):
         super().__init__(parent)
         self.app_parent = parent
-        self.logger = logger
+
         self.app_parent.threads.append(self)
+
+        self.logger = logger
+
+
 
     def run(self):
         while True:
+            time.sleep(0.1)
             try:
                 self.app_parent.MainUI.ProcessProgressBar.setValue(self.logger.progress_bar)
                 self.app_parent.MainUI.StateText.setText(self.logger.log_content[-1])
-            except:
-                pass
-            # time.sleep(0.01)
-            # self.logger.progress_bar += 1
-            # self.logger.log_content.append(str(self.logger.progress_bar))
+            except Exception as e:
+                print(f'状态栏错误: {e}')
+

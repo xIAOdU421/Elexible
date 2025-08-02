@@ -109,58 +109,7 @@ class Analyzer:
 
         return current_data_node
 
-    # def ExtendNode(self,original_data_node:DataNode, data_list, cur_idx=0):
-    #     current_data_node = original_data_node
-    #     if cur_idx >= len(data_list):       # 边界检查
-    #         return current_data_node
-    #
-    #     current_element = data_list[cur_idx]  # 当前的元素
-    #     self.logger.loginfo("当前元素: " + str(current_element))
-    #     if self.isFloatable(current_element):                      # 如果是数值，累加到当前节点的数值部分
-    #         if current_data_node.float_value is None:
-    #             current_data_node.float_value = float(current_element)
-    #         else:
-    #             current_data_node.float_value += float(current_element)
-    #     else: # 如果是键，获取或创建对应的子节点
-    #         child_node = DataNode(
-    #                 str_value=current_element,
-    #                 float_value=None,
-    #                 layer=current_data_node.layer + 1,
-    #                 parent=current_data_node,
-    #                 isRoot=False,
-    #         )
-    #         child_node.children.add(
-    #             self.ExtendNode(
-    #             child_node,
-    #             data_list,
-    #             cur_idx + 1
-    #         ))
-    #
-    #         current_data_node.children.add(
-    #             child_node
-    #         )
-    #         # if current_element not in current_data_node.keys():
-    #         #     current_data_node[current_element] = {}
-    #         # current_data_node[current_element] = self.ExtendNode(
-    #         #     current_data_node[current_element],
-    #         #     data_list,
-    #         #     cur_idx + 1
-    #         # )
-    #
-    #     return current_data_node
 
-
-    # def Node2QModel(self,original_dict:dict,layer=0):
-    #     qitem = QStandardItem()
-    #     self.logger.loginfo("layer: " + str(layer))
-    #     self.logger.loginfo("original_dict: " + str(original_dict))
-    #     for i in original_dict.keys():
-    #         if isinstance(original_dict[i], dict):
-    #             print(i + " - "+ str(original_dict[i]))
-    #             self.final_table_model.appendRow([QStandardItem(str(i)), self.Node2QModel(original_dict[i], layer=layer + 1)])
-    #         else:
-    #             qitem.appendRow([QStandardItem(str(i)), QStandardItem(str(original_dict[i]))])
-    #     return qitem
 
     # by deepseek
     def SetTableCell(self, original_dict: dict, current_row=0, layer=0):
@@ -179,7 +128,7 @@ class Analyzer:
                 "col": layer,
                 "value": key
             })
-
+            child_rows = 1
             # 处理值节点
             if isinstance(value, dict):
                 # 递归处理子字典，返回占用的行数
@@ -190,17 +139,13 @@ class Analyzer:
                 self.sheet_cell_list.append({
                     "row": current_row,
                     "col": layer + 1,
-                    "value": value
+                    "value": value,
+                    "height":1
                 })
                 current_row += 1  # 数值节点占一行
 
         # 返回当前子树占用的总行数
         return current_row - start_row
-
-
-
-
-
 
 
     def ShowTable(self,table_widget):
@@ -218,13 +163,6 @@ class Analyzer:
         for i in self.sheet_heads:
             sheet_head_indexes.append(self.GetCellIndexes(i, "1")[0])
 
-        # final = DataNode(
-        #     str_value=None,
-        #     float_value=None,
-        #     layer=0,
-        #     parent=None,
-        #     isRoot=True
-        # )
         final = {}
 
 
@@ -242,10 +180,36 @@ class Analyzer:
         return final
 
     def GetTableSize(self):
+        print([i for i in self.sheet_cell_list])
         return (
-            max([i["col"] for i in self.sheet_cell_list]),
-            max([i["row"] for i in self.sheet_cell_list])
+            max([i["col"] for i in self.sheet_cell_list]) + 1,
+            max([i["row"] for i in self.sheet_cell_list]) + 1
         )
+
+
+    def MergeAnalyzeTable(self,tables:list,sheet_names):
+        result = []
+        cur_start_pos = 0
+
+        for table in tables:
+            for cell in table:
+                new_cell = cell.copy()
+                new_cell['row'] += cur_start_pos
+                result.append(new_cell.copy())
+
+
+            # cur_start_pos += self.GetTableSize()[1] + 2
+            result.append({
+                "row": cur_start_pos - 1,
+                "col": 0,
+                "value": sheet_names[tables.index(table)],
+                "height": 1
+            })
+            self.sheet_cell_list = table
+            cur_start_pos += self.GetTableSize()[1] + 2
+
+
+        return result
 
 
 

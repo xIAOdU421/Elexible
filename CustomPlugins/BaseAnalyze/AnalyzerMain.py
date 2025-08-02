@@ -64,24 +64,56 @@ class BaseAnalyzeUIController:
         self.SHFForm.SheetHeadLV.doubleClicked.connect(self.DeleteSheetHeadFilterInListView)
         self.SHFForm.ClearSheetHeadPB.clicked.connect(self.ClearSheetHeadFilter)
         self.UI.StartAnalyzePB.clicked.connect(self.StartAnalyze)
+        # self.UI.StartAnalyzePB.clicked.connect(self.debug)
 
     def StartAnalyze(self):
+        if self.UI.AllSheetCB.isChecked():
+            self.AnalyzeAllSheets()
+        else:
+            self.SingleAnalyze()
 
+    def SingleAnalyze(self):
+        self.analyzer.sheet_cell_list = []
         self.analyzer.sheet_heads = self.SHFForm.SheetHeadLV.model().stringList()
         self.analyzer.sheet = self.sheet
         result = self.analyzer.BaseAnalyze()
 
         self.analyzer.SetTableCell(result)
         self.table_size = self.analyzer.GetTableSize()
-        self.UI.ResultTable.setColumnCount(self.table_size[0]+1)
-        self.UI.ResultTable.setRowCount(self.table_size[1]+1)
+        self.UI.ResultTable.setColumnCount(self.table_size[0])
+        self.UI.ResultTable.setRowCount(self.table_size[1])
         self.analyzer.ShowTable(self.UI.ResultTable)
 
         self.ShareData["TableSummarize"] = result
-        self.ShareData["Table"] = self.UI.ResultTable
+        self.ShareData["Table"] = self.analyzer.sheet_cell_list
+        self.ShareData["sheetSize"] = self.table_size
+        self.ShareData["updateTableView"](self.analyzer.sheet_cell_list,self.table_size)
 
+    def AnalyzeAllSheets(self):
+        self.analyzer.sheet_cell_list = []
+        self.analyzer.sheet_heads = self.SHFForm.SheetHeadLV.model().stringList()
+        result_tables = []
 
+        for sheet in self.UI.SheetChoiceCoB.model().stringList():
+            self.analyzer.sheet = self.work_book[sheet]
+            try:
+                result = self.analyzer.BaseAnalyze()
+                self.analyzer.SetTableCell(result)
+                result_tables.append(self.analyzer.sheet_cell_list.copy())
+            except Exception as e:
+                self.logger.logwarning(f"分析表格 {sheet} 出错: {e}")
 
+        final_table = self.analyzer.MergeAnalyzeTable(result_tables,self.work_book.sheetnames)
+        self.analyzer.sheet_cell_list = final_table
+        self.table_size = self.analyzer.GetTableSize()
+        self.UI.ResultTable.setColumnCount(self.table_size[0])
+        self.UI.ResultTable.setRowCount(self.table_size[1])
+        self.analyzer.ShowTable(self.UI.ResultTable)
+
+        self.ShareData["TableSummarize"] = None
+        self.ShareData["Table"] = self.analyzer.sheet_cell_list
+        self.ShareData["sheetSize"] = self.table_size
+        self.ShareData["updateTableView"](self.analyzer.sheet_cell_list,self.table_size)
 
 
     # 各种刷新
@@ -96,6 +128,8 @@ class BaseAnalyzeUIController:
         self.SheetHeadList_QModel.setStringList(sheet_head)
         self.UI.SheetChoiceCoB.setModel(self.SheetList_QModel)
         self.RefreshSheetHead()
+
+
 
 
     #工作薄表格选择改变
@@ -169,3 +203,15 @@ class BaseAnalyzeUIController:
         new_model = QStringListModel()
         new_model.setStringList([])
         self.SHFForm.SheetHeadLV.setModel(new_model)
+
+    def debug(self):
+        self.RefreshAllWorkbookContent()
+        self.RefreshSheetHead()
+        self.sheet = list(self.work_book)[0]
+        headModel = QStringListModel()
+        headModel.setStringList(
+            ["商品名称",
+            "商品数量"]
+        )
+        self.SHFForm.SheetHeadLV.setModel(headModel)
+        self.StartAnalyze()

@@ -12,8 +12,11 @@ def initTempFolder():
         if not os.path.exists(folder):
             os.mkdir(folder)
 
-def browse_file_pushbutton(lineedit):
+def browseFilePushbutton(lineEdit,fileType='Excel工作薄文件 (*.xls *.xlsx)'):
     # 按下PB显示文件
-    lineedit.setText(QFileDialog.getOpenFileName(None, '选择文件', '', 'Excel工作薄文件 (*.xls *.xlsx)')[0])
+    lineEdit.setText(QFileDialog.getOpenFileName(None, '选择文件', '', fileType)[0])
+
+def browseFolderPushbutton(lineEdit):
+    lineEdit.setText(QFileDialog.getExistingDirectory(None,'选择文件夹'))
 
 initTempFolder()

@@ -1,0 +1,9 @@
+{
+  "name": "\u8868\u683c\u5bfc\u51fa",
+  "version": "v2.0.0",
+  "author": "base",
+  "analyzer": "SummaryExport.PluginUIController.SEUIController",
+  "widget": "SummaryExport.SEUI.SEUIMain.Ui_Form",
+  "enabled": true,
+  "dir": "./SummaryExport/"
+}

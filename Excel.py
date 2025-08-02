@@ -30,7 +30,7 @@ class ExcelManager:
         return work_book
 
     def askConverMsgbox(self):
-        warnBox = QMessageBox.warning(None, "XLS格式需要转换", "XLS格式需要转换为XLSX格式才能正常使用,是否转换?(可能时间较长,推荐手动转换)",
+        warnBox = QMessageBox.warning(None, "XLS格式需要转换", "XLS格式需要转换为XLSX格式才能正常使用,是否转换?",
                             QMessageBox.StandardButton.Ok,
                             QMessageBox.StandardButton.Cancel)
         return warnBox
